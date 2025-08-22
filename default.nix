@@ -1,27 +1,29 @@
-{ lib
-, rustPlatform
-, CoreFoundation
-}:
-
-let
+{
+  lib,
+  rustPlatform,
+  pkgs,
+}: let
   info = lib.importTOML ./Cargo.toml;
 in
-rustPlatform.buildRustPackage {
-  pname = "mkalias";
-  version = info.package.version;
+  rustPlatform.buildRustPackage {
+    pname = "mkalias";
+    version = info.package.version;
 
-  buildInputs = [ CoreFoundation ];
+    nativeBuildInputs = [pkgs.apple-sdk];
 
-  src = builtins.path { name = "mkalias"; path = ./.; };
+    src = builtins.path {
+      name = "mkalias";
+      path = ./.;
+    };
 
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-  };
+    cargoLock = {
+      lockFile = ./Cargo.lock;
+    };
 
-  meta = {
-    description = info.package.description;
-    homepage = info.package.repository;
-    license = lib.licenses.gpl3Only;
-    platforms = lib.platforms.darwin;
-  };
-}
+    meta = {
+      description = info.package.description;
+      homepage = info.package.repository;
+      license = lib.licenses.gpl3Only;
+      platforms = lib.platforms.darwin;
+    };
+  }
